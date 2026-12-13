@@ -182,7 +182,7 @@
     "stylelint-config-twbs-bootstrap": "^16.1.0",
     "terser": "^5.51.4",
     "unist-util-visit": "^5.2.0",
-    "vnu-jar": "^26.12.12",
+    "vnu-jar": "26.2.1",
     "zod": "^4.6.7",
     "secure-glob": "npm:glob@^14.0.9",
     "glob": "file:./build/compat/glob"
