@@ -1,6 +1,9 @@
 **/*.min.js
 **/dist/
 **/vendor/
-/_gh_pages/
+/_site/
+/site/public/
 /js/coverage/
-/package.js
+/site/static/sw.js
+/site/static/docs/**/assets/sw.js
+/site/layouts/partials/

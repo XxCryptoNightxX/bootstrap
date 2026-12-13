@@ -1,0 +1,45 @@
+---
+import { getCalloutByName } from '@libs/content'
+import type { MarkdownInstance } from 'astro'
+import { render } from 'astro:content'
+
+interface Props {
+  /**
+   * The name of an existing callout to display located in `src/content/callouts`.
+   * This will override any content passed in via the default slot.
+   */
+  name?:
+    | 'danger-async-methods'
+    | 'info-mediaqueries-breakpoints'
+    | 'info-npm-starter'
+    | 'info-prefersreducedmotion'
+    | 'info-sanitizer'
+    | 'warning-color-assistive-technologies'
+    | 'warning-data-bs-title-vs-title'
+    | 'warning-input-support'
+  /**
+   * The type of callout to display. Use `info`, `danger`, `success`, or `warning`.
+   * @default 'info'
+   */
+  type?: 'danger' | 'info' | 'success' | 'warning'
+}
+
+const { name, type = 'info' } = Astro.props
+
+let Content: MarkdownInstance<{}>['Content'] | undefined
+
+if (name) {
+  const callout = await getCalloutByName(name)
+
+  if (!callout) {
+    throw new Error(`Could not find callout with name '${name}'.`)
+  }
+
+  const namedCallout = await render(callout)
+  Content = namedCallout.Content
+}
+---
+
+<div class={`bd-callout bd-callout-${type}`}>
+  {Content ? <Content /> : <slot />}
+</div>
