@@ -11,8 +11,9 @@ import vnu from 'vnu-jar'
 
 execFile('java', ['-version'], (error, stdout, stderr) => {
   if (error) {
-    console.error('Skipping vnu-jar test; Java is probably missing.')
+    console.error('HTML validation requires Java 11 or newer.')
     console.error(error)
+    process.exitCode = 1
     return
   }
 
@@ -37,16 +38,24 @@ execFile('java', ['-version'], (error, stdout, stderr) => {
     // Astro's expecting trailing slashes on HTML tags such as <br />
     'Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.',
     // Allow `switch` attribute.
-    'Attribute “switch” not allowed on element “input” at this point.'
+    'Attribute “switch” not allowed on element “input” at this point.',
+    // Static component fixtures do not include the dialog and tab-panel roles
+    // assigned by Bootstrap JavaScript when a component becomes active.
+    'The “aria-labelledby” attribute must not be specified on any “div” element unless.*',
+    'Every active “role=tab” element must have a corresponding “role=tabpanel” element.',
+    // Component examples intentionally demonstrate heading sizes independently
+    // of the surrounding documentation outline.
+    'The heading “h[1-6]” \\(with computed level [1-6]\\) follows the heading “h[1-6]” \\(with computed level [1-6]\\), skipping [1-5] heading levels?\\.'
   ].join('|')
 
   const args = [
     '-jar',
-    `"${vnu}"`,
+    vnu,
     '--asciiquotes',
     '--skip-non-html',
     '--Werror',
-    `--filterpattern "${ignores}"`,
+    '--filterpattern',
+    ignores,
     '_site/',
     'js/tests/'
   ]
@@ -59,7 +68,6 @@ execFile('java', ['-version'], (error, stdout, stderr) => {
   console.log(`command used: java ${args.join(' ')}`)
 
   return spawn('java', args, {
-    shell: true,
     stdio: 'inherit'
   })
     .on('exit', process.exit)
