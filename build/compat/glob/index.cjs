@@ -1,4 +1,5 @@
 'use strict'
+// cspell:words nonull
 const fs = require('node:fs')
 const path = require('node:path')
 const { EventEmitter } = require('node:events')

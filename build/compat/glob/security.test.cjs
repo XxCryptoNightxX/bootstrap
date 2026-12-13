@@ -1,3 +1,4 @@
+// cspell:words nonull
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
@@ -6,7 +7,7 @@ const path = require('node:path')
 const glob = require('./index.cjs')
 
 test('legacy callbacks and sync consumers use patched glob matching', async () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cryptonight-glob-{fixture}-'))
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bootstrap-glob-{fixture}-'))
   try {
     fs.mkdirSync(path.join(root, 'ignored'))
     fs.writeFileSync(path.join(root, 'kept.txt'), 'kept')
@@ -25,7 +26,7 @@ test('legacy callbacks and sync consumers use patched glob matching', async () =
     assert.deepEqual(result, ['kept.txt'], 'absolute ignore must work when cwd contains braces')
   } finally {
     assert.equal(path.dirname(root), os.tmpdir())
-    assert(path.basename(root).startsWith('cryptonight-glob-{fixture}-'))
+    assert(path.basename(root).startsWith('bootstrap-glob-{fixture}-'))
     fs.rmSync(root, { recursive: true, force: true })
   }
 })
