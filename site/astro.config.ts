@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config'
+import { unified } from '@astrojs/markdown-remark'
 import astroBrokenLinksChecker from 'astro-broken-links-checker'
 import { bootstrap } from './src/libs/astro'
 import { getConfig } from './src/libs/config'
@@ -30,7 +31,7 @@ export default defineConfig({
     })
   ],
   markdown: {
-    smartypants: false,
+    processor: unified({ smartypants: false }),
     syntaxHighlight: 'prism'
   },
   site,
