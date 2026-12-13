@@ -1,7 +1,8 @@
 'use strict'
 
 const path = require('node:path')
-const ip = require('ip')
+const { networkInterfaces } = require('node:os')
+const localAddress = () => Object.values(networkInterfaces()).flat().find(address => address?.family === 'IPv4' && !address.internal)?.address || '127.0.0.1'
 const { babel } = require('@rollup/plugin-babel')
 const istanbul = require('rollup-plugin-istanbul')
 const { nodeResolve } = require('@rollup/plugin-node-resolve')
@@ -99,7 +100,7 @@ const config = {
 }
 
 if (BROWSERSTACK) {
-  config.hostname = ip.address()
+  config.hostname = localAddress()
   config.browserStack = {
     username: ENV.BROWSER_STACK_USERNAME,
     accessKey: ENV.BROWSER_STACK_ACCESS_KEY,
@@ -151,7 +152,7 @@ if (BROWSERSTACK) {
   }
 
   if (DEBUG) {
-    config.hostname = ip.address()
+    config.hostname = localAddress()
     plugins.push('karma-jasmine-html-reporter')
     reporters.push('kjhtml')
     config.singleRun = false
