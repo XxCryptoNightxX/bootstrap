@@ -128,7 +128,7 @@
     "hugo-bin": "^0.43.6",
     "ip": "^1.1.5",
     "jquery": "^3.4.1",
-    "karma": "^4.1.0",
+    "karma": "^6.4.4",
     "karma-browserstack-launcher": "^1.5.1",
     "karma-chrome-launcher": "^2.2.0",
     "karma-coverage-istanbul-reporter": "^2.0.5",
