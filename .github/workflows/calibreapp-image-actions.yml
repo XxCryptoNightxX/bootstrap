@@ -17,9 +17,6 @@ jobs:
     if: github.event.pull_request.head.repo.full_name == github.repository
     name: calibreapp/image-actions
     runs-on: ubuntu-latest
-    permissions:
-      # allow calibreapp/image-actions to update PRs
-      pull-requests: write
     steps:
       - name: Clone repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -30,3 +27,5 @@ jobs:
         uses: calibreapp/image-actions@761ca74da1e23f79c4892b4311e153f2d93780eb # v1.6.0
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Keep compression checks read-only in this fork.
+          compressOnly: true
