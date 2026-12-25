@@ -1,0 +1,1 @@
+{"name":"personal-bootstrap-theme-example","private":true,"scripts":{"build":"sass --no-source-map --style=expanded theme.scss theme.css"},"devDependencies":{"sass":"1.78.0"}}

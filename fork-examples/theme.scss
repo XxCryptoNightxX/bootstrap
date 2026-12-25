@@ -1,0 +1,24 @@
+/*! Personal theme using Bootstrap Sass; MIT license: ../LICENSE. */
+@import "../scss/functions";
+$primary: #37514d;
+$body-bg: #f5f4ef;
+$body-color: #182c29;
+$border-radius: .8rem;
+@import "../scss/variables";
+@import "../scss/variables-dark";
+@import "../scss/maps";
+@import "../scss/mixins";
+// Select only the foundations and components used here.
+@import "../scss/root";
+@import "../scss/reboot";
+@import "../scss/type";
+@import "../scss/buttons";
+@import "../scss/card";
+body { padding: clamp(20px, 5vw, 56px); }
+main { max-width: 48rem; margin: auto; }
+.preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 20px; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); }
+.card-body { display: grid; gap: 12px; }
+.card-title, .card-text { margin: 0; }
+.btn { justify-self: start; min-height: 44px; }
+a:focus-visible { outline: 3px solid #a14415; outline-offset: 4px; }
